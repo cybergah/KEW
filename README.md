@@ -130,6 +130,10 @@ npm run dist:mac      # macOS DMG (run on a Mac)
 
 ---
 
+## 💬 Community
+
+Questions or ideas? Join **[Cybergah Lab](https://t.me/cybergahlab)** on Telegram, a community for OSINT, security, privacy and local AI. Most of the chat is in Turkish, English is welcome, and there is a Kurdish section.
+
 ## 📜 License
 
 **GPL-3.0-or-later** — Free software: use it, study it, share it, improve it.
