@@ -3,6 +3,7 @@
 // UI in ../shared works unchanged on both.
 import keklikUrl from "@shared/assets/keklik.wav";
 import logoUrl from "@shared/assets/keklik.svg";
+import { safeHttpUrl } from "@shared/lib/media";
 
 const kew: any = (window as any).kew || {};
 
@@ -175,7 +176,8 @@ export function onMediaControl(cb: (e: MediaControlEvent) => void): Promise<{ re
 }
 
 export function browserDownload(url: string, _filename: string) {
-  window.open(url, "_blank");
+  const safe = safeHttpUrl(url);
+  if (safe) window.open(safe, "_blank", "noopener");
 }
 
 // Convert a filesystem path / file-uri into a <video>-playable src. Media is

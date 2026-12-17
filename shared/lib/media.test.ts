@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { downloadedKeys, findDownloaded, fmtClock, fmtSize, parseTime, urlKey, validClip } from "./media";
+import { downloadedKeys, findDownloaded, fmtClock, fmtSize, parseTime, safeHttpUrl, urlKey, validClip } from "./media";
 import type { DownloadRecord } from "./store";
 
 const rec = (p: Partial<DownloadRecord>): DownloadRecord => ({
@@ -63,5 +63,21 @@ describe("clip times", () => {
     expect(fmtSize(3_100_000)).toBe("3.1 MB");
     expect(fmtSize(1_400_000_000)).toBe("1.4 GB");
     expect(fmtSize(0)).toBe("");
+  });
+});
+
+describe("safeHttpUrl", () => {
+  it("lets only http(s) links through", () => {
+    expect(safeHttpUrl(" https://example.com/v.mp4 ")).toBe("https://example.com/v.mp4");
+    expect(safeHttpUrl("http://example.com/")).toBe("http://example.com/");
+    expect(safeHttpUrl("javascript:alert(1)")).toBeNull();
+    expect(safeHttpUrl("JavaScript:alert(1)")).toBeNull();
+    expect(safeHttpUrl("data:text/html,<script>alert(1)</script>")).toBeNull();
+    expect(safeHttpUrl("file:///etc/passwd")).toBeNull();
+    expect(safeHttpUrl("not a url")).toBeNull();
+  });
+  it("does not treat look-alike hosts as YouTube", () => {
+    expect(urlKey("https://notyoutube.com/watch?v=abcdefghijk")).not.toMatch(/^yt:/);
+    expect(urlKey("https://music.youtube.com/watch?v=abcdefghijk")).toBe("yt:abcdefghijk");
   });
 });

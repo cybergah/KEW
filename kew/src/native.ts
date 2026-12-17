@@ -6,6 +6,7 @@
 import { registerPlugin, Capacitor, type PluginListenerHandle } from "@capacitor/core";
 import { Preferences } from "@capacitor/preferences";
 import { DEMO, demoInfo, demoMedia, demoPlaylist, demoSearch } from "./demo";
+import { safeHttpUrl } from "@shared/lib/media";
 
 export interface YtFile {
   name: string;
@@ -260,14 +261,17 @@ export async function openFile(uri: string, mime = "video/*") {
   if (isNative()) {
     await KewDownloader.openFile({ uri, mime });
   } else {
-    window.open(uri, "_blank");
+    const safe = safeHttpUrl(uri);
+    if (safe) window.open(safe, "_blank", "noopener");
   }
 }
 
 // Web-only fallback: trigger a normal browser download for a direct URL.
 export function browserDownload(url: string, filename: string) {
+  const safe = safeHttpUrl(url);
+  if (!safe) return;
   const a = document.createElement("a");
-  a.href = url;
+  a.href = safe;
   a.download = filename;
   a.target = "_blank";
   a.rel = "noopener";

@@ -6,6 +6,17 @@ import type { DownloadRecord } from "./store";
 /** A stable key for "the same video": YouTube ids across youtu.be / watch /
  *  shorts / music links; otherwise the URL without hash, query noise and
  *  trailing slash. */
+/** The URL itself if it is a plain http(s) link, otherwise null — so a pasted
+ *  "javascript:" or "data:" link can never be opened or clicked. */
+export function safeHttpUrl(raw: string): string | null {
+  try {
+    const u = new URL(raw.trim());
+    return u.protocol === "http:" || u.protocol === "https:" ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
 export function urlKey(raw: string): string {
   let u: URL;
   try {
@@ -16,7 +27,7 @@ export function urlKey(raw: string): string {
   const host = u.hostname.replace(/^(www|m|music)\./, "").toLowerCase();
   let id: string | null = null;
   if (host === "youtu.be") id = u.pathname.slice(1).split("/")[0];
-  else if (host.endsWith("youtube.com")) {
+  else if (host === "youtube.com" || host.endsWith(".youtube.com")) {
     id = u.searchParams.get("v") || (u.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]{6,})/) || [])[1] || null;
   }
   if (id) return "yt:" + id;
