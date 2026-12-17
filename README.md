@@ -20,6 +20,7 @@ YouTube · TikTok · Instagram · X · Facebook · Vimeo · Reddit · SoundCloud
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 [![Build](https://github.com/cybergah/KEW/actions/workflows/build.yml/badge.svg)](https://github.com/cybergah/KEW/actions/workflows/build.yml)
 [![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Windows%20%7C%20macOS-lightgrey)](https://github.com/cybergah8-lang/KEW/releases/latest)
+[![Telegram: Cybergah Lab](https://img.shields.io/badge/Telegram-Cybergah%20Lab-26A5E4?logo=telegram&logoColor=white)](https://t.me/cybergahlab)
 
 </div>
 
