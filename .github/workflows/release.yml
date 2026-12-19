@@ -99,13 +99,15 @@ jobs:
 
       - name: Fetch yt-dlp + ffmpeg
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           get() { curl -fL --retry 5 --retry-delay 5 --retry-all-errors -o "$2" "$1"; }
           get https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe resources/yt-dlp.exe
-          # ffmpeg: BtbN's GitHub builds (GPL, like Kew)
-          get https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip "$RUNNER_TEMP/ffmpeg.zip"
-          unzip -q -o "$RUNNER_TEMP/ffmpeg.zip" -d "$RUNNER_TEMP/ffmpeg"
+          # ffmpeg: Gyan's "essentials" build from its GitHub mirror
+          gh release download --repo GyanD/codexffmpeg --pattern '*-essentials_build.zip' --output "$RUNNER_TEMP/ffmpeg.zip"
+          7z x -y -o"$RUNNER_TEMP/ffmpeg" "$RUNNER_TEMP/ffmpeg.zip" > /dev/null
           cp "$(find "$RUNNER_TEMP/ffmpeg" -name ffmpeg.exe | head -1)" resources/ffmpeg.exe
           ls -la resources
 
