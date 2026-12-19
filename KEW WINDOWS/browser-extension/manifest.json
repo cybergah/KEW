@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Kew Companion",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Detects the video you are watching and offers to download it with Kew (local only — talks to Kew on 127.0.0.1, nothing leaves your machine).",
   "author": "Cybergah Group",
   "permissions": ["tabs", "contextMenus"],

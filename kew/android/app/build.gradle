@@ -20,8 +20,8 @@ android {
         applicationId "com.cybergah.kew"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "2.0.0"
+        versionCode 3
+        versionName "2.0.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         // yt-dlp / python is shipped per-ABI. Limit to arm64 (virtually every
         // modern phone) to keep the APK lean.

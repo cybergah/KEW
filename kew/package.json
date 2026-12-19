@@ -1,7 +1,7 @@
 {
   "name": "kew",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.0.1",
   "type": "module",
   "description": "Kew — anonymous, free video downloader by Cybergah Group (cybergah.com)",
   "author": "Cybergah Group <info@cybergah.com>",

@@ -1,7 +1,7 @@
 {
   "name": "kew-windows",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Kew — anonymous, free video downloader for Windows and macOS. Cybergah Group (cybergah.com)",
   "author": "Cybergah Group <info@cybergah.com>",
   "license": "GPL-3.0-or-later",

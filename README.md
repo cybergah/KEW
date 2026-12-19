@@ -30,8 +30,8 @@ YouTube · TikTok · Instagram · X · Facebook · Vimeo · Reddit · SoundCloud
 
 | Platform | File | Notes |
 |----------|------|-------|
-| 🤖 Android | [Kew-2.0.0-android.apk](https://github.com/cybergah/KEW/releases/latest) | Enable "Install from unknown sources" |
-| 🪟 Windows | [Kew-Setup-2.0.0.exe](https://github.com/cybergah/KEW/releases/latest) | Installer (or `Kew-2.0.0-portable.exe`, no install) |
+| 🤖 Android | [Kew-2.0.1-android.apk](https://github.com/cybergah/KEW/releases/latest) | Enable "Install from unknown sources" |
+| 🪟 Windows | [Kew-Setup-2.0.1.exe](https://github.com/cybergah/KEW/releases/latest) | Installer (or `Kew-2.0.1-portable.exe`, no install) |
 | 🍎 macOS | Build from source (`KEW WINDOWS`, `npm run dist:mac`) | No prebuilt download yet |
 
 ---

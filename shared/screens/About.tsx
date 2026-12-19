@@ -124,7 +124,7 @@ export function AboutScreen({
         <div>{t("by_cybergah")}</div>
         <div><strong>Cybergah Group</strong> · <a href="https://cybergah.com" target="_blank" rel="noreferrer">cybergah.com</a></div>
         <div>info@cybergah.com</div>
-        <div style={{ opacity: 0.6, marginTop: 6 }}>Kew v2.0.0 · GPL-3.0 · © 2026</div>
+        <div style={{ opacity: 0.6, marginTop: 6 }}>Kew v2.0.1 · GPL-3.0 · © 2026</div>
       </div>
     </>
   );
