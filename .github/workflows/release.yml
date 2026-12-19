@@ -1,0 +1,141 @@
+# Builds the signed Android APK and the Windows installer + portable exe, and
+# publishes them as a GitHub release. Runs on a v* tag (or by hand from the
+# Actions tab with an existing tag). The Android key comes from the
+# KEYSTORE_BASE64 / KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD secrets.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to release (e.g. v2.0.0)"
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kew
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: kew/package-lock.json
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx cap sync android
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build signed release APK
+        working-directory: kew/android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEW_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEW_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEW_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then echo "::error::KEYSTORE_BASE64 secret is missing"; exit 1; fi
+          export KEW_KEYSTORE="$RUNNER_TEMP/kew-release.keystore"
+          echo "$KEYSTORE_BASE64" | base64 -d > "$KEW_KEYSTORE"
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+          rm -f "$KEW_KEYSTORE"
+
+      - name: Verify signature and name the file
+        working-directory: kew
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs "$APK" | head -3
+          VERSION=$(node -p "require('./package.json').version")
+          mkdir -p ../out && cp "$APK" "../out/Kew-${VERSION}-android.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kew-android
+          path: out/*.apk
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: KEW WINDOWS
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: KEW WINDOWS/package-lock.json
+
+      - run: npm ci
+      - run: npm test
+
+      - name: Fetch yt-dlp + ffmpeg
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          Invoke-WebRequest "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe" -OutFile resources/yt-dlp.exe
+          Invoke-WebRequest "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" -OutFile "$env:RUNNER_TEMP/ffmpeg.zip"
+          Expand-Archive "$env:RUNNER_TEMP/ffmpeg.zip" "$env:RUNNER_TEMP/ffmpeg" -Force
+          Copy-Item (Get-ChildItem "$env:RUNNER_TEMP/ffmpeg" -Recurse -Filter ffmpeg.exe | Select-Object -First 1).FullName resources/ffmpeg.exe
+          Get-ChildItem resources | Format-Table Name, Length
+
+      - name: Build installer + portable
+        run: npm run dist -- --publish never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kew-windows
+          path: KEW WINDOWS/release/*.exe
+          if-no-files-found: error
+
+  release:
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+
+      - name: Checksums
+        run: cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --title "Kew ${TAG#v}" --generate-notes
+          fi

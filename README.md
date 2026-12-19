@@ -16,10 +16,10 @@ YouTube · TikTok · Instagram · X · Facebook · Vimeo · Reddit · SoundCloud
 
 ---
 
-[![Release](https://img.shields.io/github/v/release/cybergah8-lang/KEW?label=latest&color=4a7c59)](https://github.com/cybergah8-lang/KEW/releases/latest)
+[![Release](https://img.shields.io/github/v/release/cybergah/KEW?label=latest&color=4a7c59)](https://github.com/cybergah/KEW/releases/latest)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 [![Build](https://github.com/cybergah/KEW/actions/workflows/build.yml/badge.svg)](https://github.com/cybergah/KEW/actions/workflows/build.yml)
-[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Windows%20%7C%20macOS-lightgrey)](https://github.com/cybergah8-lang/KEW/releases/latest)
+[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Windows%20%7C%20macOS-lightgrey)](https://github.com/cybergah/KEW/releases/latest)
 [![Telegram: Cybergah Lab](https://img.shields.io/badge/Telegram-Cybergah%20Lab-26A5E4?logo=telegram&logoColor=white)](https://t.me/cybergahlab)
 
 </div>
@@ -30,9 +30,9 @@ YouTube · TikTok · Instagram · X · Facebook · Vimeo · Reddit · SoundCloud
 
 | Platform | File | Notes |
 |----------|------|-------|
-| 🤖 Android | [Kew-2.0.0-android-debug.apk](https://github.com/cybergah8-lang/KEW/releases/latest) | Enable "Install from unknown sources" |
-| 🪟 Windows | [Kew-Setup-2.0.0.exe](https://github.com/cybergah8-lang/KEW/releases/latest) | Installer |
-| 🍎 macOS | [Kew-2.0.0-mac-universal.dmg](https://github.com/cybergah8-lang/KEW/releases/latest) | Right-click → Open on first launch |
+| 🤖 Android | [Kew-2.0.0-android.apk](https://github.com/cybergah/KEW/releases/latest) | Enable "Install from unknown sources" |
+| 🪟 Windows | [Kew-Setup-2.0.0.exe](https://github.com/cybergah/KEW/releases/latest) | Installer (or `Kew-2.0.0-portable.exe`, no install) |
+| 🍎 macOS | Build from source (`KEW WINDOWS`, `npm run dist:mac`) | No prebuilt download yet |
 
 ---
 
