@@ -111,10 +111,11 @@
   },
   "overrides": {
     "@electron/universal": {
-      "minimatch@^9.0.0": "^11.0.10"
+      "minimatch@^9.0.0": "^11.0.31"
     },
     "app-builder-lib": {
-      "minimatch@^10.0.0": "^11.0.10"
+      "minimatch@^10.0.0": "^11.0.31",
+      "semver@~7.7.3": "^7.8.6"
     },
     "tar": "^8.2.3"
   }
